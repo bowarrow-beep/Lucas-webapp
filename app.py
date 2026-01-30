@@ -10,6 +10,12 @@ API_KEY = "b7e695f6ea4f0763a17392472fbb111a"
 
 app = Flask(__name__)
 
+<<<<<<< HEAD:app.py
+=======
+import os
+API_KEY = os.getenv("API_KEY")
+
+>>>>>>> a559ae1f951e695481cfcfc924761a47ef907eae:Web_Lucast_weather.py
 @app.route("/", methods=["GET", "POST"])
 def index():
     weather_data = None
@@ -58,4 +64,8 @@ def index():
     return render_template("index.html", weather=weather_data, forecast=forecast[:5])
 
 if __name__ == "__main__":
+<<<<<<< HEAD:app.py
     app.run(host="0.0.0.0", port=8080)
+=======
+    app.run(debug=True)
+>>>>>>> a559ae1f951e695481cfcfc924761a47ef907eae:Web_Lucast_weather.py
