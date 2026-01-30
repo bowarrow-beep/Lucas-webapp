@@ -4,10 +4,11 @@ from geopy.geocoders import Nominatim
 from datetime import datetime, timedelta
 import requests
 from timezonefinder import TimezoneFinder
+import os
+API_KEY = "b7e695f6ea4f0763a17392472fbb111a"
+
 
 app = Flask(__name__)
-
-API_KEY = "b7e695f6ea4f0763a17392472fbb111a"
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -24,6 +25,7 @@ def index():
         timezone_name = tf.timezone_at(lng=location.longitude, lat=location.latitude)
 
         home = pytz.timezone(timezone_name)
+
         local_time = datetime.now(home).strftime("%I:%M %p")
 
         api_url = f"https://api.openweathermap.org/data/2.5/forecast?q={city}&appid={API_KEY}&units=metric"
@@ -56,4 +58,4 @@ def index():
     return render_template("index.html", weather=weather_data, forecast=forecast[:5])
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=8080)
